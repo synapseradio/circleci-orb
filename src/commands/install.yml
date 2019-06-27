@@ -59,6 +59,36 @@ parameters:
     description: >
       Extra output for orb developers
 
+  # npm
+  install-npm:
+    type: boolean
+    default: true
+    description: Install NPM?
+
+  npm-version:
+    type: string
+    default: latest
+    description: >
+      Pick a version of NPM to install:
+      https://nodejs.org/en/download/releases
+      (Note: NPM version selection is not possible on Alpine Linux;
+      on Alpine, the `npm` Alpine pkg will be installed:
+      https://pkgs.alpinelinux.org/packages?name=npm)
+
+  # yarn
+  install-yarn:
+    type: boolean
+    default: true
+    description: Install Yarn?
+
+  yarn-version:
+    type: string
+    default: ""
+    description: >
+      Pick a version of Yarn to install (if no version is specified,
+      the latest stable version will be installed):
+      https://github.com/yarnpkg/yarn/releases
+
 steps:
   - unless:
       condition: << parameters.skip-checkout >>
