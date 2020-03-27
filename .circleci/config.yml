@@ -8,6 +8,56 @@ filters: &filters
   tags:
     only: /.*/
 
+jobs:
+# Install NodeJS into a non-node container.
+  integration-test-install-linux:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - node/install:
+          node-version: "13.11.0"
+          install-yarn: true # Test the install of YARN
+      - run:
+          command: |
+            if ! node --version | grep -q "13"; then
+              echo "Node version 13 not found"
+              exit 1
+            fi
+
+  integration-test-install-linux-latest:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - node/install:
+          node-version: "latest"
+      - run:
+          name: Check that latest NodeJS is installed.
+          command: |
+            NODE_ORB_INSTALL_VERSION=$(curl -Ls -o /dev/null -w %{url_effective} \
+              "https://github.com/nodejs/node/releases/latest" | sed 's:.*/::' | cut -d 'v' -f 2)
+            if ! node --version | grep -q "$NODE_ORB_INSTALL_VERSION"; then
+              echo "Latest Node version = $NODE_ORB_INSTALL_VERSION"
+              echo "Installed version: $(node --version)"
+              exit 1
+            fi
+
+  integration-test-install-mac:
+    macos:
+      xcode: 11.4.0
+    steps:
+      - checkout
+      - node/install:
+          node-version: "13.11.0"
+          install-yarn: true # Test the install of YARN
+      - run:
+          command: |
+            if ! node --version | grep -q "13"; then
+              echo "Node version 13 not found"
+            fi
+
+
 workflows:
   lint-pack:
     jobs:

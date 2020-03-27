@@ -53,12 +53,6 @@ parameters:
     default: false
     description: Allow skipping the `checkout` command
 
-  debug:
-    type: boolean
-    default: false
-    description: >
-      Extra output for orb developers
-
   # npm
   install-npm:
     type: boolean
@@ -71,14 +65,11 @@ parameters:
     description: >
       Pick a version of NPM to install:
       https://nodejs.org/en/download/releases
-      (Note: NPM version selection is not possible on Alpine Linux;
-      on Alpine, the `npm` Alpine pkg will be installed:
-      https://pkgs.alpinelinux.org/packages?name=npm)
 
   # yarn
   install-yarn:
     type: boolean
-    default: true
+    default: false
     description: Install Yarn?
 
   yarn-version:
