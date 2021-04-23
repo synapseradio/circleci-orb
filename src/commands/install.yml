@@ -74,7 +74,7 @@ parameters:
 
   yarn-version:
     type: string
-    default: ''
+    default: ""
     description: >
       Pick a version of Yarn to install (if no version is specified,
       the latest stable version will be installed):
