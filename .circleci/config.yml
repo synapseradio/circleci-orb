@@ -94,6 +94,15 @@ jobs:
           cache-version: yarn-v3
           app-dir: "~/project/sample"
       - run: cd ~/project/sample && yarn test
+  integration-test-yarn-berry:
+    executor: node/default
+    steps:
+      - checkout
+      - node/install-packages:
+          pkg-manager: yarn-berry
+          cache-version: yarn-berry-v1
+          app-dir: "~/project/sample"
+      - run: cd ~/project/sample && yarn test
 
 workflows:
   lint-pack:
