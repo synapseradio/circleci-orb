@@ -146,6 +146,12 @@ jobs:
       - check-uploaded-test-results:
           job-name: node-test-results-file-job
           expected-tests: 1
+      - check-uploaded-test-results:
+          job-name: node-npm-mocha-test-job
+          expected-tests: 1
+      - check-uploaded-test-results:
+          job-name: node-yarn-mocha-test-job
+          expected-tests: 1
 
 workflows:
   lint-pack:
