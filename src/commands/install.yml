@@ -53,19 +53,6 @@ parameters:
     default: false
     description: Allow skipping the `checkout` command
 
-  # npm
-  install-npm:
-    type: boolean
-    default: true
-    description: Install NPM?
-
-  npm-version:
-    type: string
-    default: latest
-    description: >
-      Pick a version of NPM to install:
-      https://nodejs.org/en/download/releases
-
   # yarn
   install-yarn:
     type: boolean
