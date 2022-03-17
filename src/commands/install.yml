@@ -53,19 +53,19 @@ parameters:
     default: false
     description: Allow skipping the `checkout` command
 
-  # yarn
-  install-yarn:
-    type: boolean
-    default: false
-    description: Install Yarn?
+    # yarn
+    install-yarn:
+        type: boolean
+        default: false
+        description: Install Yarn?
 
-  yarn-version:
-    type: string
-    default: ""
-    description: >
-      Pick a version of Yarn to install (if no version is specified,
-      the latest stable version will be installed):
-      https://github.com/yarnpkg/yarn/releases
+    yarn-version:
+        type: string
+        default: ''
+        description: >
+            Pick a version of Yarn to install (if no version is specified,
+            the latest stable version will be installed):
+            https://github.com/yarnpkg/yarn/releases
 
 steps:
   - unless:
