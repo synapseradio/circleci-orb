@@ -188,8 +188,6 @@ workflows:
           pub_type: dev
           enable_pr_comment: false
           requires:
-            - orb-tools/lint
-            - orb-tools/review
             - orb-tools/pack
             - Standard Npm Example
             - Custom Node Version Example
