@@ -53,6 +53,20 @@ parameters:
     default: false
     description: Allow skipping the `checkout` command
 
+    # pnpm
+    install-pnpm:
+        type: boolean
+        default: false
+        description: Install pnpm?
+
+    pnpm-version:
+        type: string
+        default: ''
+        description: >
+            Pick a version of pnpm to install (if no version is specified,
+            the latest stable version will be installed):
+            https://github.com/pnpm/pnpm/releases
+
     # yarn
     install-yarn:
         type: boolean
