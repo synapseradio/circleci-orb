@@ -176,6 +176,8 @@ workflows:
             - Install & Persist
       - orb-tools/lint:
           filters: *filters
+      - integration-test-yarn-berry-nocimg:
+          filters: *filters
       - orb-tools/pack:
           filters: *filters
       - orb-tools/review:
